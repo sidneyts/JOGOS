@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Partidas - TheSportsDB</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Sport<span>Match</span></h1>
+      <p>Gerador de Matchup e Informações de Jogos</p>
+    </header>
+
+    <main>
+      <section class="search-section">
+        <form id="search-form" class="search-form">
+          <div class="input-group">
+            <label for="search-type">Procurar Por</label>
+            <select id="search-type">
+              <option value="date">Data do Jogo (YYYY-MM-DD)</option>
+              <option value="event">Confronto (A vs B)</option>
+              <option value="team">Nome do Time (mandante)</option>
+              <option value="league">Campeonato / Liga</option>
+            </select>
+          </div>
+          <div class="input-group" style="flex: 2;">
+            <label for="search-input">Termo da Busca</label>
+            <input type="text" id="search-input" placeholder="Digite..." required autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+        <p id="search-hint" class="search-hint">Digite uma data no formato YYYY-MM-DD para ver todos os jogos do dia.</p>
+      </section>
+
+      <!-- Lista de resultados da busca de eventos -->
+      <section class="results-section" id="results-section">
+        <h2 id="results-title" class="hidden">Resultados</h2>
+
+        <!-- Filtros de times (visível apenas em modo campeonato) -->
+        <div id="league-filters" class="league-filters hidden">
+          <span class="filter-label">🔍 Filtrar:</span>
+          <select id="filter-sport">
+            <option value="">🏅 Todos os Esportes</option>
+          </select>
+          <select id="filter-country">
+            <option value="">🌍 Todos os Países</option>
+          </select>
+          <button id="filter-clear" class="filter-clear-btn">✕ Limpar</button>
+        </div>
+
+        <div id="events-grid" class="events-grid">
+          <!-- Cards de jogos serão renderizados aqui -->
+        </div>
+      </section>
+
+
+      <!-- Seção do Jogo Selecionado com opção de Download -->
+      <section id="selected-match-section" class="selected-match-section hidden">
+        <h2>Matchup Selecionado</h2>
+        
+        <div class="matchup-card" id="matchup-card">
+          <div class="team team-home">
+            <img src="" alt="Time Casa" id="img-team-home" class="team-badge">
+            <h3 id="name-team-home">Casa</h3>
+          </div>
+          <div class="match-info">
+            <span class="vs">VS</span>
+            <div class="date-time">
+              <span id="match-date">Data</span> | <span id="match-time">Hora</span>
+            </div>
+            <div class="league" id="match-league">Campeonato</div>
+          </div>
+          <div class="team team-away">
+            <img src="" alt="Time Fora" id="img-team-away" class="team-badge">
+            <h3 id="name-team-away">Fora</h3>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="btn-download-badges" class="btn btn-secondary">Baixar Brasões</button>
+          <button id="btn-download-json" class="btn btn-secondary">Baixar JSON da Partida</button>
+        </div>
+      </section>
+
+      <!-- Componente Customizado para Mensagens/Alertas -> Evitar alert() -->
+      <div id="toast-container" class="toast-container"></div>
+      
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
